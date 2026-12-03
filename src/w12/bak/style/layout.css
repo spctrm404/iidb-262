@@ -1,0 +1,57 @@
+:root {
+  --base: 1rem;
+  --mult: 1.25;
+  --fs--2: calc(var(--base) * pow(var(--mult), -2));
+  --fs--1: calc(var(--base) * pow(var(--mult), -1));
+  --fs-0: calc(var(--base) * pow(var(--mult), 0));
+  --fs-1: calc(var(--base) * pow(var(--mult), 1));
+  --fs-2: calc(var(--base) * pow(var(--mult), 2));
+  --fs-3: calc(var(--base) * pow(var(--mult), 3));
+  --fs-4: calc(var(--base) * pow(var(--mult), 4));
+}
+
+body {
+  font-size: var(--fs-0);
+}
+
+h1 {
+  font-size: var(--fs-4);
+}
+h2 {
+  font-size: var(--fs-3);
+}
+h3 {
+  font-size: var(--fs-2);
+}
+h4 {
+  font-size: var(--fs-1);
+}
+
+/* .flow > * + * { */
+/* margin-block-start: 3.125rem; */
+/* margin-block-start: 0.75em;
+} */
+
+.flow > *:has(+ *) {
+  margin-block-end: 1em;
+}
+
+.wrapper {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 2.5rem;
+
+  > img {
+    margin-inline: auto;
+  }
+}
+
+.yt {
+  --ratio-w: attr(data-aaaaa type(<number>), 16);
+  --ratio-h: attr(data-bbbbb type(<number>), 9);
+
+  display: block;
+  margin-inline: auto;
+  aspect-ratio: var(--ratio-w) / var(--ratio-h);
+  max-width: 100%;
+}
